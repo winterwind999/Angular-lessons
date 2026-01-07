@@ -1,0 +1,18 @@
+<p>framework => {{ framework }}</p>
+<p>uppercase => {{ framework | uppercase }}</p>
+<p>lowercase => {{ framework | lowercase }}</p>
+
+<p>title => {{ title }}</p>
+<p>titlecase => {{ title | titlecase }}</p>
+
+<p>current date => {{ currentDate }}</p>
+<p>formatted current date => {{ currentDate | date }}</p>
+<p>formatted current date => {{ currentDate | date : 'MM-dd-yyyy' }}</p>
+
+<p>numsArray => {{ numsArray }}</p>
+<!-- inclusive -->
+<p>numsArray 2-4 slice => {{ numsArray | slice : 1 : 4 }}</p>
+
+<p>students => {{ students }}</p>
+<!-- turns to string -->
+<p>students jsonpipe => {{ students | json }}</p>

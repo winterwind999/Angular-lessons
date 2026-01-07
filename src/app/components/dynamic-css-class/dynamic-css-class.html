@@ -1,0 +1,43 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-col gap-3">
+    <p>ngClass</p>
+    <div class="w-full h-24" [ngClass]="myClassName()">Div 1</div>
+
+    <input
+      hlmInput
+      type="text"
+      [ngModel]="myClassName()"
+      (ngModelChange)="myClassName.set($event)"
+    />
+
+    <button
+      hlmBtn
+      [ngClass]="isDestructive() ? 'bg-red-500' : 'bg-green-500'"
+      (click)="isDestructive.set(!isDestructive())"
+    >
+      Toggle State
+    </button>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <p>ngStyle</p>
+    <div class="w-full h-24" [ngStyle]="{ 'background-color': bgColorStyle() }">Div 2</div>
+
+    <input
+      hlmInput
+      type="text"
+      [ngModel]="bgColorStyle()"
+      (ngModelChange)="bgColorStyle.set($event)"
+    />
+
+    <button
+      hlmBtn
+      [ngStyle]="{ 'background-color': isDestructive() ? 'red' : 'green' }"
+      (click)="isDestructive.set(!isDestructive())"
+    >
+      Toggle State
+    </button>
+
+    <div [ngStyle]="myCss"></div>
+  </div>
+</div>

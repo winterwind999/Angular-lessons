@@ -1,0 +1,89 @@
+<div class="flex justify-end w-full p-3 pb-0">
+  <button hlmBtn variant="destructive" (click)="onLogout()">Logout</button>
+</div>
+
+<div class="p-3 grid grid-cols-2 gap-3 h-screen">
+  <div hlmTableContainer class="border-2 rounded p-3 h-1/2">
+    <p>Users List</p>
+    <table hlmTable>
+      <thead hlmTHead>
+        <tr hlmTr>
+          <th hlmTh>#</th>
+          <th hlmTh>Email Address</th>
+          <th hlmTh>Fullname</th>
+        </tr>
+      </thead>
+      <tbody hlmTBody>
+        @for (user of userList(); track user.userId) {
+        <tr hlmTr>
+          <td hlmTd>{{ user.userId }}</td>
+          <td hlmTd>{{ user.emailId }}</td>
+          <td hlmTd>{{ user.fullName }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <form
+    [formGroup]="createNewUserForm"
+    class="border-2 rounded flex flex-col gap-3 p-3 h-1/2"
+    (ngSubmit)="onSubmit()"
+  >
+    <p>Create New User</p>
+
+    <hr />
+
+    <div hlmField>
+      <label hlmFieldLabel for="emailId">Email Address</label>
+      <input
+        hlmInput
+        id="emailId"
+        type="text"
+        name="emailId"
+        formControlName="emailId"
+        autocomplete="email"
+      />
+      @if (createNewUserForm.get('emailId')?.touched &&
+      createNewUserForm.get('emailId')?.hasError('required')) {
+      <p class="text-destructive">This is required</p>
+      }
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="fullName">Full Name</label>
+      <input
+        hlmInput
+        id="fullName"
+        type="text"
+        name="fullName"
+        formControlName="fullName"
+        autocomplete="name"
+      />
+      @if (createNewUserForm.get('fullName')?.touched &&
+      createNewUserForm.get('fullName')?.hasError('required')) {
+      <p class="text-destructive">This is required</p>
+      }
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="password">Password</label>
+      <input
+        hlmInput
+        id="password"
+        type="text"
+        name="password"
+        formControlName="password"
+        autocomplete="off"
+      />
+      @if (createNewUserForm.get('password')?.touched &&
+      createNewUserForm.get('password')?.hasError('required')) {
+      <p class="text-destructive">This is required</p>
+      }
+    </div>
+
+    <button hlmBtn type="submit" variant="default" [disabled]="createNewUserForm.invalid">
+      Submit
+    </button>
+  </form>
+</div>

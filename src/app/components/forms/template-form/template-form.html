@@ -1,0 +1,72 @@
+<div class="p-3">
+  <form #formData="ngForm" (ngSubmit)="onSubmit(formData)" class="flex flex-col gap-3">
+    <div hlmField>
+      <label hlmFieldLabel for="name">Name</label>
+      <input
+        hlmInput
+        id="name"
+        type="text"
+        name="name"
+        #nameModel="ngModel"
+        [(ngModel)]="userObj.name"
+        required
+      />
+      @if (nameModel.invalid && nameModel.touched) {
+      <p class="text-destructive">This is required</p>
+      }
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="username">Username</label>
+      <input
+        hlmInput
+        id="username"
+        type="text"
+        name="username"
+        #usernameModel="ngModel"
+        [(ngModel)]="userObj.username"
+      />
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="email">Email</label>
+      <input
+        hlmInput
+        id="email"
+        type="email"
+        name="email"
+        #emailModel="ngModel"
+        [(ngModel)]="userObj.email"
+      />
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="password">Password</label>
+      <div class="flex items-center gap-3">
+        <input
+          hlmInput
+          id="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          name="password"
+          #passwordModel="ngModel"
+          [(ngModel)]="userObj.password"
+        />
+        @if (showPassword()) {
+        <lucide-angular
+          [img]="EyeIcon"
+          (click)="showPassword.set(!showPassword())"
+        ></lucide-angular>
+        } @else {
+        <lucide-angular
+          [img]="EyeClosedIcon"
+          (click)="showPassword.set(!showPassword())"
+        ></lucide-angular>
+        }
+      </div>
+    </div>
+
+    <button hlmBtn type="submit" variant="default" [disabled]="formData.invalid">Submit</button>
+
+    <button hlmBtn type="button" variant="secondary" (click)="onReset(formData)">Reset Form</button>
+  </form>
+</div>

@@ -1,0 +1,49 @@
+<div class="flex flex-col gap-3">
+  <p>Select color:</p>
+
+  <hlm-radio-group
+    [ngModel]="color()"
+    (ngModelChange)="color.set($event)"
+    class="flex flex-col gap-2"
+  >
+    @for (option of colorOptions; track option) {
+    <div class="flex items-center gap-3">
+      <hlm-radio [value]="option" [id]="'color-' + option">
+        <hlm-radio-indicator indicator />
+      </hlm-radio>
+      <label hlmLabel [for]="'color-' + option" class="capitalize">
+        {{ option }}
+      </label>
+    </div>
+    }
+  </hlm-radio-group>
+
+  <p>Selected color: {{ color() }}</p>
+  <p>Element:</p>
+  @if (color() == 'red') {
+  <p>fire</p>
+  } @else if (color() == 'blue') {
+  <p>water</p>
+  } @else if (color() == 'green') {
+  <p>plant</p>
+  } @else if (color() == 'white') {
+  <p>air</p>
+  } @else if (color() == 'brown') {
+  <p>rock</p>
+  }
+
+  <p>Ability:</p>
+  @switch (color()) { @case ('red') {
+  <p>Firefist</p>
+  } @case ('blue') {
+  <p>Snakewater</p>
+  } @case ('green') {
+  <p>Grootify</p>
+  } @case ('white') {
+  <p>Windwall</p>
+  } @case ('brown') {
+  <p>Rockhard</p>
+  } @default {
+  <p>Unknown Element</p>
+  } }
+</div>

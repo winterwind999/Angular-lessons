@@ -1,0 +1,63 @@
+<div class="p-3 grid grid-cols-2 gap-3 h-screen">
+  <div hlmTableContainer class="border-2 rounded p-3 h-1/2">
+    <p>Batch List</p>
+    <table hlmTable>
+      <thead hlmTHead>
+        <tr hlmTr>
+          <th hlmTh>#</th>
+          <th hlmTh>Batch Name</th>
+          <th hlmTh>Created At</th>
+          <th hlmTh>Actions</th>
+        </tr>
+      </thead>
+      <tbody hlmTBody>
+        @for (batch of batchList(); track batch.batchId) {
+        <tr hlmTr>
+          <td hlmTd>{{ batch.batchId }}</td>
+          <td hlmTd>{{ batch.batchName }}</td>
+          <td hlmTd>{{ batch.createdAt }}</td>
+          <td hlmTd class="flex gap-3">
+            <button hlmBtn type="button" class="bg-yellow-500" (click)="onEditBatch(batch)">
+              Edit
+            </button>
+            <button
+              hlmBtn
+              type="button"
+              variant="destructive"
+              (click)="onDeleteBatch(batch.batchId)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <form
+    [formGroup]="batchForm"
+    class="border-2 rounded flex flex-col gap-3 p-3 h-1/2"
+    (ngSubmit)="onSubmit()"
+  >
+    {{ editingBatchId ? 'Edit Batch #' + editingBatchId : 'Create New Batch' }}
+    <hr />
+    <div hlmField>
+      <label hlmFieldLabel for="batchName">Batch Name</label>
+      <input hlmInput id="batchName" type="text" name="batchName" formControlName="batchName" />
+      @if (batchForm.get('batchName')?.touched && batchForm.get('batchName')?.hasError('required'))
+      {
+      <p class="text-destructive">This is required</p>
+      }
+    </div>
+
+    <div class="flex gap-3">
+      <button hlmBtn type="submit" variant="default" [disabled]="batchForm.invalid">
+        {{ editingBatchId ? 'Update' : 'Create' }}
+      </button>
+      @if (editingBatchId) {
+      <button hlmBtn type="button" variant="outline" (click)="resetForm()">Cancel</button>
+      }
+    </div>
+  </form>
+</div>

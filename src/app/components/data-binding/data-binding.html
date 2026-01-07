@@ -1,0 +1,17 @@
+<div class="flex flex-col gap-3">
+  <input type="text" [value]="framework" />
+
+  <p [class]="className">bg-red-500 h-5 w-full</p>
+
+  <button class="border-2" (click)="showAlert()">show alert</button>
+
+  <select class="border-2" (change)="onStateChanged()">
+    <option>Apple</option>
+    <option>Banana</option>
+    <option>Watermelon</option>
+  </select>
+
+  <input type="text" class="border-2" [(ngModel)]="framework" />
+
+  <button class="border-2" (click)="changeFramework('React')">change framework to React</button>
+</div>
